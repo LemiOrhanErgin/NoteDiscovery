@@ -418,3 +418,19 @@ volumes: { pgdata: }
 ```bash
 docker compose up -d
 ```
+
+
+## Sponsors
+
+Does your company use NoteDiscovery? Consider becoming a sponsor to support maintenance.
+
+[![GitHub Sponsors](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors&logoColor=#white)](https://github.com/sponsors/LemiOrhanErgin)
+
+### Gold Sponsors
+<!-- Gold sponsors get logo placement here -->
+
+### Silver Sponsors
+<!-- Silver sponsors get logo placement here -->
+
+### Backers
+Thank you to every individual backer on GitHub Sponsors! Your support means the world.
