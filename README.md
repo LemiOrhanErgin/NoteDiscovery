@@ -382,3 +382,39 @@ repo:
 ### Retention
 Default: 180 days. Override: `repo.audit.retention-days`.
 Older entries moved to cold storage or deleted.
+
+
+## Run with Docker
+
+### Single command
+```bash
+docker run -d \
+  --name NoteDiscovery \
+  -p 8080:8080 \
+  -e NoteDiscovery_DATABASE_URL=jdbc:sqlite:/data/NoteDiscovery.db \
+  -e NoteDiscovery_JWT_SECRET=changeme \
+  -v $(pwd)/data:/data \
+  LemiOrhanErgin/NoteDiscovery:latest
+```
+
+### Docker Compose (recommended)
+```yaml
+version: '3.8'
+services:
+  NoteDiscovery:
+    image: LemiOrhanErgin/NoteDiscovery:latest
+    environment:
+      NoteDiscovery_DATABASE_URL: jdbc:postgresql://db:5432/NoteDiscovery
+      NoteDiscovery_JWT_SECRET: secret
+    ports: ["8080:8080"]
+    depends_on: [db]
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: secret }
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: { pgdata: }
+```
+
+```bash
+docker compose up -d
+```
